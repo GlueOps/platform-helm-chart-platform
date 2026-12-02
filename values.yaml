@@ -587,7 +587,7 @@ container_images:
       image:
         registry: ghcr.repo.gpkg.io
         repository: glueops/ingress-nginx/controller
-        tag: v1.15.16@sha256:5419e593f58df147c7d2397e38941fce87c7fd4d5f12651f1aadb2951bc57323
+        tag: v1.15.18@sha256:d4e5ad44095f02b8583d05a16fe18c1bd59f51306f52746caece6fa31b7f02b6
   app_oauth2_proxy:
     oauth2_proxy:
       image:
