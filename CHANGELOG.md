@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.86.0](https://github.com/GlueOps/platform-helm-chart-platform/compare/v0.85.1...v0.86.0) (2026-12-07)
+
+
+### Features
+
+* deploy system-upgrade-controller, with its CRD from platform-crds ([#1651](https://github.com/GlueOps/platform-helm-chart-platform/issues/1651)) ([c9cfa3f](https://github.com/GlueOps/platform-helm-chart-platform/commit/c9cfa3f8e54c64efe560170eaaa11aa4c161d7a1))
+
 ## [0.85.1](https://github.com/GlueOps/platform-helm-chart-platform/compare/v0.85.0...v0.85.1) (2026-11-19)
 
 
