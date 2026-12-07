@@ -1,0 +1,60 @@
+{{- if .Values.kubeadm.enabled -}}
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: system-upgrade-controller
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: glueops-core
+  destination:
+    name: "in-cluster"
+    namespace: glueops-core-system-upgrade-controller
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    retry:
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 3m0s
+      limit: 5
+    syncOptions:
+      - CreateNamespace=true
+  source:
+    repoURL: {{ .Values.base_registries.ghcr_io }}/glueops/system-upgrade-controller
+    chart: system-upgrade-controller
+    targetRevision: 0.21.1-glueops.7
+    helm:
+      # The Plan CRD comes from the platform-crds bundle, applied by captain_utils before Argo CD:
+      # skip the chart's copy, and MANAGE_CRDS=false below keeps the controller from rewriting it.
+      skipCrds: true
+      # GlueOps' values for GlueKube OS patching: the fork's charts/glueops-system-upgrade-controller/examples/os-patch-values.yaml
+      valuesObject:
+        image:
+          registry: {{ .Values.base_registries.ghcr_io }}
+        kubectl:
+          image:
+            registry: {{ .Values.base_registries.docker_io }}
+            repository: rancher/kubectl
+            tag: v1.35.6           # runs the drain step: keep within one minor version of the cluster
+            digest: sha256:4f097593e791b1b5e4a67f74cef838034975384789ac87defa3aff50c1c8061f   # of that tag
+        resources:
+          requests: {cpu: 10m, memory: 64Mi}
+          limits: {memory: 256Mi}
+        config:
+          SYSTEM_UPGRADE_JOB_IMAGE_PULL_POLICY: IfNotPresent
+          SYSTEM_UPGRADE_JOB_ACTIVE_DEADLINE_SECONDS_MAX: "0"        # no cap: the Plan needs days
+          SYSTEM_UPGRADE_JOB_BACKOFF_LIMIT: "3"                      # the pod lost to the reboot plus 2 retries
+          SYSTEM_UPGRADE_JOB_TTL_SECONDS_AFTER_FINISH: "604800"      # keep a failed Job and its logs for 7 days
+          SYSTEM_UPGRADE_CONTROLLER_MANAGE_CRDS: "false"
+        namespace:
+          create: true
+          annotations:
+            argocd.argoproj.io/sync-options: Prune=false,Delete=false
+        osPatch:
+          enabled: true
+          prometheusRule:
+            enabled: true
+{{- end }}

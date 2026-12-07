@@ -2,13 +2,14 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "ignoreDeps": [
     "/openbao/charts/openbao",
-    "/external-secrets/charts/external-secrets"
+    "/external-secrets/charts/external-secrets",
+    "/glueops/system-upgrade-controller/system-upgrade-controller"
   ],
   "customManagers": [
     {
       "description": "Argo CD apps whose chart repoURL is {{ .Values.base_registries.ghcr_io }}/...: Renovate strips the template, so the argocd manager looks up an empty registry (ignored above). Track these charts against upstream GHCR instead.",
       "customType": "regex",
-      "managerFilePatterns": ["/^templates/application-(vault|external-secrets)\\.yaml$/"],
+      "managerFilePatterns": ["/^templates/application-(vault|external-secrets|system-upgrade-controller)\\.yaml$/"],
       "matchStrings": [
         "repoURL: \\{\\{ \\.Values\\.base_registries\\.ghcr_io \\}\\}/(?<repo>\\S+)\\s+chart: (?<chart>\\S+)\\s+targetRevision: (?<currentValue>\\S+)"
       ],
@@ -49,9 +50,17 @@
       "matchManagers": ["custom.regex"],
       "matchFileNames": [
         "templates/application-vault.yaml",
-        "templates/application-external-secrets.yaml"
+        "templates/application-external-secrets.yaml",
+        "templates/application-system-upgrade-controller.yaml"
       ],
       "pinDigests": false
+    },
+    {
+      "description": "The GlueOps system-upgrade-controller fork publishes releases as X.Y.Z-glueops.N (semver pre-releases) next to 0.0.0-sha-* test builds: only releases are candidates, compared by their four numbers.",
+      "matchManagers": ["custom.regex"],
+      "matchFileNames": ["templates/application-system-upgrade-controller.yaml"],
+      "allowedVersions": "/^\\d+\\.\\d+\\.\\d+-glueops\\.\\d+$/",
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-glueops\\.(?<build>\\d+)$"
     }
   ]
 }
