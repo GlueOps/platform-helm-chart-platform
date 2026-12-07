@@ -25,7 +25,7 @@ spec:
   source:
     repoURL: {{ .Values.base_registries.ghcr_io }}/glueops/system-upgrade-controller
     chart: system-upgrade-controller
-    targetRevision: 0.0.0-sha-7cfb23ef6725f72707e4f1db245a55cc9a170217
+    targetRevision: 0.21.1-glueops.7
     helm:
       # The Plan CRD comes from the platform-crds bundle, applied by captain_utils before Argo CD:
       # skip the chart's copy, and MANAGE_CRDS=false below keeps the controller from rewriting it.
