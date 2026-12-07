@@ -17,8 +17,8 @@ spec:
       prune: true
       selfHeal: true
   source:
-    path: .
-    repoURL: oci://ghcr.io/glueops/system-upgrade-controller/system-upgrade-controller
+    repoURL: {{ .Values.base_registries.ghcr_io }}/glueops/system-upgrade-controller
+    chart: system-upgrade-controller
     targetRevision: 0.0.0-sha-7cfb23ef6725f72707e4f1db245a55cc9a170217
     helm:
       # The Plan CRD comes from the platform-crds layer-0 bundle (GlueOps/platform-crds), applied by
