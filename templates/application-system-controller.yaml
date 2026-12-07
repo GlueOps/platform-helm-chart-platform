@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: system-upgrade-controller
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+  namespace: glueops-core
+spec:
+  project: default
+  destination:
+    name: "in-cluster"
+    namespace: glueops-core-system-upgrade-controller
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+    automated:
+      prune: true
+      selfHeal: true
+  source:
+    path: .
+    repoURL: oci://ghcr.io/glueops/system-upgrade-controller/system-upgrade-controller
+    targetRevision: 0.0.0-sha-7cfb23ef6725f72707e4f1db245a55cc9a170217
+    helm:
+      # The Plan CRD comes from the platform-crds layer-0 bundle (GlueOps/platform-crds), applied by
+      # captain_utils before Argo CD; this Application must not render the chart's copy.
+      skipCrds: true
+      valuesObject:
+        osPatch:
+          enabled: true
+        config:
+          # the controller only waits for the bundle's CRD and never rewrites it (needs a chart with this setting)
+          SYSTEM_UPGRADE_CONTROLLER_MANAGE_CRDS: "false"
