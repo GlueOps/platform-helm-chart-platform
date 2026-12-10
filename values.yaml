@@ -464,7 +464,7 @@ container_images:
       image:
         registry: gcp.repo.gpkg.io
         repository: fairwinds-ops/oss/goldilocks
-        tag: "v4.16.2@sha256:c46d846d31190b034a76ca4b1191a9e1601ac3f32c3a086f23fb1f49662afc88"
+        tag: "v4.16.6@sha256:b02f7821d9e4eb26e0237aad54744a8a68fc4b41dce34bc531f645a5abc978de"
 
   app_backup_and_exports:
     vault_backup_validator:
