@@ -159,7 +159,7 @@ traefik:
     image:
       registry: dockerhub.repo.gpkg.io
       repository: traefik
-      tag: v3.7.17@sha256:68ae5fe5b64ca166704b746a9e8afcd385e36b3f569a5691401bf652d57b3748
+      tag: v3.7.22@sha256:bf60d74737622fa3afae634d6d438eb3504befd8c31ea0d89728455e66f57cc2
     resources:
       requests:
         cpu: 100m
