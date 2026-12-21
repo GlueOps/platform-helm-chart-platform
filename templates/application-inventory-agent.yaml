@@ -40,7 +40,7 @@ RBAC, all read-only:
     generate. The agent decodes only source identity (repo, chart/path,
     targetRevision) and status; Helm values, parameters and plugin env never leave
     the cluster.
-  - Role in default: configmaps get on the single ConfigMap gluekube-metadata
+  - Role in default: configmaps get on the single ConfigMap gluekube-versions
     (resourceNames), for the GlueKube release and node versions
     (internal-GlueOps/issues#534). The agent treats a refused or missing read as
     "absent", so this grant and the agent image can roll out in either order.
@@ -64,9 +64,8 @@ regexp, then turn the quoted \* back into .*; the agent anchors the alternation.
 chart (application-captain-manifests.yaml), so rename both together. */ -}}
 {{- $argocdNamespace := "glueops-core" -}}
 {{- $argocdRootApplication := "captain-manifests" -}}
-{{- /* GlueKube writes its release/node versions to this ConfigMap. */ -}}
 {{- $gluekubeNamespace := "default" -}}
-{{- $gluekubeConfigMap := "gluekube-metadata" -}}
+{{- $gluekubeConfigMap := "gluekube-versions" -}}
 {{- $sa := "inventory-agent" -}}
 {{- $ns := "glueops-core-inventory-agent" -}}
 apiVersion: argoproj.io/v1alpha1
