@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.87.0](https://github.com/GlueOps/platform-helm-chart-platform/compare/v0.86.0...v0.87.0) (2026-12-23)
+
+
+### Features
+
+* **deps:** update ghcr.repo.gpkg.io/glueops/inventory-agent docker tag to v1.5.0 ([#1682](https://github.com/GlueOps/platform-helm-chart-platform/issues/1682)) ([449a768](https://github.com/GlueOps/platform-helm-chart-platform/commit/449a768dde2a1a21b404284f5fca0788eb769fb1))
+* let inventory-agent read the gluekube-versions ConfigMap ([#1674](https://github.com/GlueOps/platform-helm-chart-platform/issues/1674)) ([f54766d](https://github.com/GlueOps/platform-helm-chart-platform/commit/f54766d13ebf38d9960339fe0a17dcc313b71d27))
+
 ## [0.86.0](https://github.com/GlueOps/platform-helm-chart-platform/compare/v0.85.1...v0.86.0) (2026-12-07)
 
 
