@@ -393,7 +393,7 @@ container_images:
       image:
         registry: quay.repo.gpkg.io
         repository: jetstack/cert-manager-controller
-        tag: v1.21.3@sha256:9f4f96a33c7774cef24466fcd85031997531a03a8d117f151126baa8d1290dcc
+        tag: v1.21.4@sha256:797e6681925f16de9db1661c1aa59404ee47588e0a0a2ab2223a5747bc81a287
     webhook:
       image:
         registry: quay.repo.gpkg.io
