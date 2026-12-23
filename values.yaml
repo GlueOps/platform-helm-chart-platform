@@ -408,7 +408,7 @@ container_images:
       image:
         registry: quay.repo.gpkg.io
         repository: jetstack/cert-manager-acmesolver
-        tag: v1.21.3@sha256:c8c1225bb2fe8ab37a330b77f0d8c2ee6a41210fcb54fc07ca606ab9a022b8b7
+        tag: v1.21.4@sha256:f057492e8473fdb09018bd534fa293dfe554356a90a0e753b3bdd3b680a7c3fa
     startupapicheck:
       image:
         registry: quay.repo.gpkg.io
