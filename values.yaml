@@ -413,7 +413,7 @@ container_images:
       image:
         registry: quay.repo.gpkg.io
         repository: jetstack/cert-manager-startupapicheck
-        tag: v1.21.3@sha256:1c519d4afca1413d1e4ccd78bdc756184418ab55a34569a3b3de39d32f9974e1
+        tag: v1.21.4@sha256:a8da9ba6a5c154c29c63d3724958ca59a08f450b04fbc6d6dbe770b451644e4b
     cert_restore:
       image:
         registry: ghcr.repo.gpkg.io
