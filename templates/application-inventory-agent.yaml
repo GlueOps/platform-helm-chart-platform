@@ -40,6 +40,10 @@ RBAC, all read-only:
     generate. The agent decodes only source identity (repo, chart/path,
     targetRevision) and status; Helm values, parameters and plugin env never leave
     the cluster.
+  - Role in default: configmaps get on the single ConfigMap gluekube-versions
+    (resourceNames), for the GlueKube release and node versions
+    (internal-GlueOps/issues#534). The agent treats a refused or missing read as
+    "absent", so this grant and the agent image can roll out in either order.
 */ -}}
 {{- if .Values.inventory_agent.enabled }}
 {{- /* Each entry is a literal name, with `*` as the only wildcard: quote it as a
@@ -60,6 +64,8 @@ regexp, then turn the quoted \* back into .*; the agent anchors the alternation.
 chart (application-captain-manifests.yaml), so rename both together. */ -}}
 {{- $argocdNamespace := "glueops-core" -}}
 {{- $argocdRootApplication := "captain-manifests" -}}
+{{- $gluekubeNamespace := "default" -}}
+{{- $gluekubeConfigMap := "gluekube-versions" -}}
 {{- $sa := "inventory-agent" -}}
 {{- $ns := "glueops-core-inventory-agent" -}}
 apiVersion: argoproj.io/v1alpha1
@@ -242,6 +248,32 @@ spec:
               apiGroup: rbac.authorization.k8s.io
               kind: Role
               name: {{ $ns }}-argocd
+            subjects:
+              - kind: ServiceAccount
+                name: {{ $sa }}
+                namespace: {{ $ns }}
+          # GlueKube release and node versions. See the header comment.
+          - |-
+            apiVersion: rbac.authorization.k8s.io/v1
+            kind: Role
+            metadata:
+              name: {{ $ns }}-gluekube
+              namespace: {{ $gluekubeNamespace }}
+            rules:
+              - apiGroups: [""]
+                resources: ["configmaps"]
+                resourceNames: [{{ $gluekubeConfigMap | quote }}]
+                verbs: ["get"]
+          - |-
+            apiVersion: rbac.authorization.k8s.io/v1
+            kind: RoleBinding
+            metadata:
+              name: {{ $ns }}-gluekube
+              namespace: {{ $gluekubeNamespace }}
+            roleRef:
+              apiGroup: rbac.authorization.k8s.io
+              kind: Role
+              name: {{ $ns }}-gluekube
             subjects:
               - kind: ServiceAccount
                 name: {{ $sa }}
