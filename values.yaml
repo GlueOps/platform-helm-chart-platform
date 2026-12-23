@@ -570,7 +570,7 @@ container_images:
       image:
         registry: ghcr.repo.gpkg.io
         repository: kedacore/keda-metrics-apiserver
-        tag: 2.20.2@sha256:27286536a8a775aeeee37a7e343f8ecebb27ebf680ee1181a4f99e82eefb253b
+        tag: 2.21.2@sha256:312450410c89ef0e0aa0d3f93457f6ffa474d34931da2050d45e4ff63fe7c3ca
     admission_webhooks:
       image:
         registry: ghcr.repo.gpkg.io
