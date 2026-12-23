@@ -387,7 +387,7 @@ container_images:
       image:
         registry: ghcr.repo.gpkg.io
         repository: glueops/inventory-agent
-        tag: v1.4.0@sha256:07b0dbf8c123fb01dce617e0c160d8c61629a336baba79f3cbc11d8815fc4596
+        tag: v1.5.0@sha256:19444fb6a0678575a6c23b601de03e773cacd745ffef82c0809eccd03b0b00b5
   app_cert_manager:
     cert_manager:
       image:
