@@ -559,7 +559,7 @@ container_images:
       image:
         registry: ghcr.repo.gpkg.io
         repository: metacontroller/metacontroller
-        tag: v4.17.6@sha256:1c083f7587130f611dc1330b898c49d78cc223674570c223b8081d7ca4b197dd #this might need to be updated manually because of renovatebot errors
+        tag: v4.20.0@sha256:9756aeeec3aa465a408742e40c8c57b5e0ac75ab4b06a086d9bfce07f434d2c9 #this might need to be updated manually because of renovatebot errors
   app_keda:
     keda:
       image:
