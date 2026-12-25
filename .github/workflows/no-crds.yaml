@@ -22,5 +22,9 @@ jobs:
         run: helm version --short && yq --version && jq --version && kubectl version --client
       - name: Lint the platform chart
         run: helm lint . -f ci/values.yaml
+      - name: Without load balancer nodes, nothing may depend on them
+        run: |
+          helm template . -f ci/values.yaml --set kubeadm.load_balancer_nodes=false >out.yaml
+          ! grep -nE 'name: glueops-core-gluekube-ccm|nodeSelector:$' -A1 out.yaml | grep -E 'gluekube-ccm|use-as-loadbalancer'
       - name: Render every Application's chart and assert no CRDs
         run: hack/check-no-crds.sh
