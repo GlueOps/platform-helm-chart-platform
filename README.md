@@ -245,6 +245,7 @@ This chart deploys the GlueOps Platform
 | traefik.shared_helm_values.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[0].podAffinityTerm.topologyKey | string | `"kubernetes.io/hostname"` |  |
 | traefik.shared_helm_values.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[0].weight | int | `100` |  |
 | traefik.shared_helm_values.api.dashboard | bool | `true` |  |
+| traefik.shared_helm_values.experimental.plugins.redirectErrors.hash | string | `"64d9393dac475253afdf6d2411ec070836259de9e686d3e405151483d03be343"` |  |
 | traefik.shared_helm_values.experimental.plugins.redirectErrors.moduleName | string | `"github.com/indivisible/redirecterrors"` |  |
 | traefik.shared_helm_values.experimental.plugins.redirectErrors.version | string | `"v0.1.0"` |  |
 | traefik.shared_helm_values.image.registry | string | `"dockerhub.repo.gpkg.io"` |  |
