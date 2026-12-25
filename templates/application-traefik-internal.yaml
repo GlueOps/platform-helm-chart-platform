@@ -35,7 +35,7 @@ spec:
           enabled: true
           isDefaultClass: false
           name: internal-traefik
-      {{- if .Values.kubeadm.enabled }}
+      {{- if and .Values.kubeadm.enabled .Values.kubeadm.load_balancer_nodes }}
         nodeSelector:
           use-as-loadbalancer: internal-traefik
       {{- end }}

@@ -137,7 +137,7 @@ spec:
             enabled: true
             default: false
             controllerValue: "k8s.io/public-ingress-nginx"
-          {{- if .Values.kubeadm.enabled }}
+          {{- if and .Values.kubeadm.enabled .Values.kubeadm.load_balancer_nodes }}
           nodeSelector:
             use-as-loadbalancer: public
           {{- end }}

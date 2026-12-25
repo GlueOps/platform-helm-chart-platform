@@ -1,4 +1,4 @@
-{{- if .Values.kubeadm.enabled -}}
+{{- if and .Values.kubeadm.enabled .Values.kubeadm.load_balancer_nodes -}}
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

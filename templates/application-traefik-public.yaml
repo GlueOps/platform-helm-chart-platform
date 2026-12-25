@@ -36,7 +36,7 @@ spec:
           enabled: true
           isDefaultClass: false
           name: public-traefik
-      {{- if .Values.kubeadm.enabled }}
+      {{- if and .Values.kubeadm.enabled .Values.kubeadm.load_balancer_nodes }}
         nodeSelector:
           use-as-loadbalancer: public-traefik
       {{- end }}

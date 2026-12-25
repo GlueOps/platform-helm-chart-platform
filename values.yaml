@@ -615,3 +615,6 @@ kubeadm:
   # chart's values.schema.json requires a boolean — quoting it renders "true", which this chart still accepts as truthy
   # but which hard-fails the `crds` step on every kubeadm cluster with: at '/kubeadm/enabled': got string, want boolean.
   enabled: placeholder_enable_kubeadm_cluster
+  # Whether the cluster has its own load balancer nodes (labelled use-as-loadbalancer), served by the GlueKube CCM.
+  # false: Traefik and nginx run on any node, and something else, such as GlueLB, must give their Services an address.
+  load_balancer_nodes: placeholder_enable_kubeadm_load_balancer_nodes

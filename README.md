@@ -215,6 +215,7 @@ This chart deploys the GlueOps Platform
 | inventory_agent.send_gzip | bool | `true` | gzip the snapshot body (Content-Encoding: gzip). Set false only if the receiver cannot decompress; the payload size cap then applies to the uncompressed body. |
 | inventory_agent.start_jitter_seconds | int | `480` | Each run waits a random 0..N seconds before collecting, so the fleet's snapshots reach the receiver spread across the interval instead of all at :00/:15/:30/:45. 0 turns it off; at most 840 (14m), and the job deadline grows with it. |
 | kubeadm.enabled | string | `"placeholder_enable_kubeadm_cluster"` |  |
+| kubeadm.load_balancer_nodes | string | `"placeholder_enable_kubeadm_load_balancer_nodes"` |  |
 | loki.aws_accessKey | string | `"placeholder_loki_aws_access_key"` | Part of `loki_s3_iam_credentials` output from terraform-module-cloud-multy-prerequisites: https://github.com/GlueOps/terraform-module-cloud-multy-prerequisites |
 | loki.aws_region | string | `"placeholder_aws_region"` | Should be the same `primary_region` you used in: https://github.com/GlueOps/terraform-module-cloud-multy-prerequisites |
 | loki.aws_secretKey | string | `"placeholder_loki_aws_secret_key"` | Part of `loki_s3_iam_credentials` output from terraform-module-cloud-multy-prerequisites: https://github.com/GlueOps/terraform-module-cloud-multy-prerequisites |

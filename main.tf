@@ -174,6 +174,13 @@ variable "kubeadm_cluster" {
   description = "Determines whether or not to deploy kubeadm_cluster."
 }
 
+variable "kubeadm_load_balancer_nodes" {
+  type        = bool
+  description = "Whether a kubeadm cluster has its own load balancer nodes, served by the GlueKube CCM. Set to false when something else, such as GlueLB, gives Services their address."
+  default     = true
+  nullable    = false
+}
+
 
 data "local_file" "platform_values_template" {
   filename = "${path.module}/values.yaml"
@@ -258,7 +265,7 @@ variable "tenant_s3_multi_region_access_point" {
 
 output "helm_values" {
 
-  value = replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(
+  value = replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(
 
     replace(
       data.local_file.platform_values_template.content,
@@ -276,6 +283,7 @@ output "helm_values" {
     "placeholder_traefik_internal_lb_deployment_replicas", var.traefik_internal_lb_deployment_replicas),
     "placeholder_traefik_public_lb_deployment_replicas", var.traefik_public_lb_deployment_replicas),
     "placeholder_enable_kubeadm_cluster", var.kubeadm_cluster),
+    "placeholder_enable_kubeadm_load_balancer_nodes", var.kubeadm_load_balancer_nodes),
     "placeholder_cluster_environment", var.cluster_environment),
     "placeholder_glueops_root_domain", var.glueops_root_domain),
     "placeholder_aws_region", var.aws_region),

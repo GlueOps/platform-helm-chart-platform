@@ -11,6 +11,7 @@ host_network:
   enabled: true
 kubeadm:
   enabled: true
+  load_balancer_nodes: true
 prometheus:
   volume_claim_storage_request: "10Gi"
 vault:
