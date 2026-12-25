@@ -156,6 +156,9 @@ traefik:
         redirectErrors:
           moduleName: github.com/indivisible/redirecterrors
           version: "v0.1.0"
+          # sha256 of https://plugins.traefik.io/public/download/<moduleName>/<version>. Update it together with the version:
+          # on a mismatch Traefik starts without the plugin, and sites behind the OAuth2 login return 404.
+          hash: "64d9393dac475253afdf6d2411ec070836259de9e686d3e405151483d03be343"
     image:
       registry: dockerhub.repo.gpkg.io
       repository: traefik
