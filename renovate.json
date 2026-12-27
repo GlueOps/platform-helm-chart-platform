@@ -3,13 +3,14 @@
   "ignoreDeps": [
     "/openbao/charts/openbao",
     "/external-secrets/charts/external-secrets",
-    "/glueops/system-upgrade-controller/system-upgrade-controller"
+    "/glueops/system-upgrade-controller/system-upgrade-controller",
+    "/glueops/k8s-monitoring-helm/glueops-monitoring"
   ],
   "customManagers": [
     {
       "description": "Argo CD apps whose chart repoURL is {{ .Values.base_registries.ghcr_io }}/...: Renovate strips the template, so the argocd manager looks up an empty registry (ignored above). Track these charts against upstream GHCR instead.",
       "customType": "regex",
-      "managerFilePatterns": ["/^templates/application-(vault|external-secrets|system-upgrade-controller)\\.yaml$/"],
+      "managerFilePatterns": ["/^templates/application-(vault|external-secrets|system-upgrade-controller|monitoring)\\.yaml$/"],
       "matchStrings": [
         "repoURL: \\{\\{ \\.Values\\.base_registries\\.ghcr_io \\}\\}/(?<repo>\\S+)\\s+chart: (?<chart>\\S+)\\s+targetRevision: (?<currentValue>\\S+)"
       ],
@@ -21,10 +22,9 @@
   ],
   "packageRules": [
     {
-      "description": "Ignore platform-managed logging Argo CD app manifests (chart versions are bumped via the platform release process, not Renovate). The monitoring stack itself lives in GlueOps/k8s-monitoring-helm (templates/application-monitoring.yaml points at it) and is bumped there. Scoped to this repo only.",
+      "description": "Ignore platform-managed logging Argo CD app manifests (chart versions are bumped via the platform release process, not Renovate). Scoped to this repo only.",
       "matchFileNames": [
-        "templates/application-fluent-operator.yaml",
-        "templates/application-monitoring.yaml"
+        "templates/application-fluent-operator.yaml"
       ],
       "enabled": false
     },
@@ -45,7 +45,8 @@
       "matchFileNames": [
         "templates/application-vault.yaml",
         "templates/application-external-secrets.yaml",
-        "templates/application-system-upgrade-controller.yaml"
+        "templates/application-system-upgrade-controller.yaml",
+        "templates/application-monitoring.yaml"
       ],
       "pinDigests": false
     },
