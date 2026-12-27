@@ -22,7 +22,7 @@ spec:
   source:
     repoURL: 'https://github.com/kubernetes-sigs/descheduler.git'
     path: charts/descheduler
-    targetRevision: v0.36.0
+    targetRevision: v0.37.0
     helm:
       parameters:
         - name: kind
@@ -69,3 +69,33 @@ spec:
                     - RemovePodsViolatingNodeTaints
                     - RemovePodsViolatingNodeAffinity
                     - RemovePodsViolatingInterPodAntiAffinity
+            # Ingress controllers (traefik, ingress-nginx) use soft (ScheduleAnyway) spread so pods never
+            # go Pending when only one LB node is available; rebalance them once more eligible nodes appear.
+            - name: ingress-controller-spread
+              pluginConfig:
+                - name: DefaultEvictor
+                  args:
+                    podProtections:
+                      defaultDisabled:
+                      - "PodsWithLocalStorage"
+                      extraEnabled:
+                      - "PodsWithPVC"
+                    minReplicas: 2
+                    noEvictionPolicy: "Mandatory"
+                - name: RemovePodsViolatingTopologySpreadConstraint
+                  args:
+                    constraints:
+                      - DoNotSchedule
+                      - ScheduleAnyway
+                    topologyBalanceNodeFit: true
+                    labelSelector:
+                      matchExpressions:
+                        - key: app.kubernetes.io/name
+                          operator: In
+                          values:
+                            - traefik
+                            - ingress-nginx
+              plugins:
+                balance:
+                  enabled:
+                    - RemovePodsViolatingTopologySpreadConstraint

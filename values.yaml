@@ -183,7 +183,7 @@ traefik:
     image:
       registry: dockerhub.repo.gpkg.io
       repository: traefik
-      tag: v3.7.13@sha256:f86a2cab1b5c649070c49f883c743dd32d8485a56e3368c5f93b9e91f1e91259
+      tag: v3.7.17@sha256:68ae5fe5b64ca166704b746a9e8afcd385e36b3f569a5691401bf652d57b3748
     resources:
       requests:
         cpu: 100m
@@ -245,6 +245,8 @@ traefik:
           lifeCycle:
             requestAcceptGraceTimeout: 240s
             graceTimeOut: 240s
+    # The template strings below are rendered by the traefik chart (it runs tpl on these fields),
+    # so each traefik deployment only spreads against its own replicas.
     affinity:
       podAntiAffinity:
         preferredDuringSchedulingIgnoredDuringExecution:
@@ -252,11 +254,20 @@ traefik:
             podAffinityTerm:
               topologyKey: kubernetes.io/hostname
               labelSelector:
-                matchExpressions:
-                  - key: app.kubernetes.io/name
-                    operator: In
-                    values:
-                      - traefik
+                matchLabels:
+                  app.kubernetes.io/name: '{{ template "traefik.name" . }}'
+                  app.kubernetes.io/instance: '{{ template "traefik.instance-name" . }}'
+    # ScheduleAnyway keeps pods schedulable on a single node; the descheduler "ingress-controller-spread"
+    # profile evicts duplicates once another eligible node is available.
+    topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        nodeTaintsPolicy: Honor
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: '{{ template "traefik.name" . }}'
+            app.kubernetes.io/instance: '{{ template "traefik.instance-name" . }}'
 
 
 pull_request_bot:
@@ -400,6 +411,45 @@ argocd_extension_backend:
   # -- Kubernetes Pod Overview dashboard UID. Blank disables the link.
   grafana_k8s_pod_dashboard: ""
 
+# glueops-core-inventory-agent (internal-GlueOps/issues#526): read-only CronJob that
+# snapshots cluster/node versions, Helm release metadata in glueops-core and the
+# container images running in the platform namespaces, and ships one gzipped JSON
+# document every 15 minutes to a GlueOps-operated receiver (JSON -> S3 -> ClickHouse).
+# Operational visibility data only: no secrets, no tenant workloads, no pod spec
+# fields beyond image identity.
+inventory_agent:
+  # -- On for every cluster unless specifically opted out. The agent reports to the
+  # GlueOps receiver at https://inventory-agent.observability.glueopshosted.com/ (built into the
+  # agent; one endpoint for every environment).
+  enabled: true
+  # -- Namespaces whose pod images are collected: exact names, with `*` as a wildcard.
+  # Matched against the namespaces that exist on the cluster, so an entry missing on a
+  # given distribution (EKS vs kubeadm vs k3d) is simply skipped. It is an allowlist:
+  # a namespace not listed here is never read.
+  pod_namespaces:
+    - kube-system
+    - kube-node-lease
+    - kube-public
+    - default
+    - glueops-core
+    - glueops-core-*
+    - chisel-operator-system
+    - local-path-storage
+    - tigera-operator
+    - calico-system
+    - calico-apiserver
+  # @ignored
+  cron_expression: "*/15 * * * *"
+  # @ignored
+  log_level: "info"
+  # -- gzip the snapshot body (Content-Encoding: gzip). Set false only if the receiver
+  # cannot decompress; the payload size cap then applies to the uncompressed body.
+  send_gzip: true
+  # -- Each run waits a random 0..N seconds before collecting, so the fleet's snapshots
+  # reach the receiver spread across the interval instead of all at :00/:15/:30/:45.
+  # 0 turns it off; at most 840 (14m), and the job deadline grows with it.
+  start_jitter_seconds: 480
+
 container_images:
   app_argocd_extension_backend:
     argocd_extension_backend:
@@ -407,32 +457,38 @@ container_images:
         registry: ghcr.repo.gpkg.io
         repository: glueops/argocd-extension-backend-api
         tag: v0.1.4@sha256:e9f353fb7cb975474ca13594c5001f44c590fce6cf88baa665efb1e7f833290b
+  app_inventory_agent:
+    inventory_agent:
+      image:
+        registry: ghcr.repo.gpkg.io
+        repository: glueops/inventory-agent
+        tag: v1.5.0@sha256:19444fb6a0678575a6c23b601de03e773cacd745ffef82c0809eccd03b0b00b5
   app_cert_manager:
     cert_manager:
       image:
         registry: quay.repo.gpkg.io
         repository: jetstack/cert-manager-controller
-        tag: v1.21.2@sha256:70f532fd9cfde0b09d55687200942399d89838bc2d5d5b45152eb799a15912b8
+        tag: v1.21.3@sha256:9f4f96a33c7774cef24466fcd85031997531a03a8d117f151126baa8d1290dcc
     webhook:
       image:
         registry: quay.repo.gpkg.io
         repository: jetstack/cert-manager-webhook
-        tag: v1.21.2@sha256:a60e2dac46dbb8a7f3df95c54ce941012f54c2fe022f0ee55aaa1ab40ed957ae
+        tag: v1.21.3@sha256:055ac8e9de6a0ba6763794838fe38944acc650f68ebe1b01dd8be079e580f458
     cainjector:
       image:
         registry: quay.repo.gpkg.io
         repository: jetstack/cert-manager-cainjector
-        tag: v1.21.2@sha256:c85268c64f2e0e76684bf5fe8906caff34b82523561c6affe0fae3546bd87562
+        tag: v1.21.3@sha256:083d0e906f8eb44e255fe4ff817ae54e49f9ed82e22f1011bb4e9e4f4b8a641f
     acmesolver:
       image:
         registry: quay.repo.gpkg.io
         repository: jetstack/cert-manager-acmesolver
-        tag: v1.21.2@sha256:699b40d622211ab7accad8a21b04c5fbaa1841ef7a12621e8de492dbe27b2503
+        tag: v1.21.3@sha256:c8c1225bb2fe8ab37a330b77f0d8c2ee6a41210fcb54fc07ca606ab9a022b8b7
     startupapicheck:
       image:
         registry: quay.repo.gpkg.io
         repository: jetstack/cert-manager-startupapicheck
-        tag: v1.21.2@sha256:46e75b6866359ffb5d82624f41e3ed1c70b2994982702ced547ce5edb418a8f5
+        tag: v1.21.3@sha256:1c519d4afca1413d1e4ccd78bdc756184418ab55a34569a3b3de39d32f9974e1
     cert_restore:
       image:
         registry: ghcr.repo.gpkg.io
@@ -443,47 +499,47 @@ container_images:
       image:
         registry: dockerhub.repo.gpkg.io
         repository: emberstack/kubernetes-reflector
-        tag: 10.0.65@sha256:51dbd5880929dc26678f6e190c70abfbcccd3846679ff464e5815823fd782f1a
+        tag: 10.0.71@sha256:2071836ea0afdfafb25007a23e2ae0726747c189613f739021dbcbd694e03ec0
   app_descheduler:
     descheduler:
       image:
         registry: k8s.repo.gpkg.io
         repository: descheduler/descheduler
-        tag: v0.36.0
+        tag: v0.37.0@sha256:88deef34ff5c85cb69676d7073dd641bd5c35b156bc1ef4a35ca8fbf9644da98
   app_external_secrets:
     external_secrets:
       image:
         registry: ghcr.repo.gpkg.io
         repository: external-secrets/external-secrets
-        tag: v2.10.0@sha256:814117b0fd6d121b03e8ba3b6db1cecbe7449a354fc0fc9c4faf73a37aa221b1
+        tag: v2.14.0@sha256:10608eb53e636e744903d5f3657a4d9c44e28d9d9c181b73e07bc7dd2e6884dc
   app_external_dns:
     external_dns:
       image:
         registry: k8s.repo.gpkg.io
         repository: external-dns/external-dns
-        tag: v0.22.0@sha256:5fdcaf7deb5c158f93a1fc6fe169cdff4cfb9ae0172bee1a90ab0ef74fb9c9cf
+        tag: v0.24.0@sha256:a80a146d2540fa138565e404f0625157271071a06093021f27ae19d8316d10f9
   app_vpa:
     recommender:
       image:
         registry: k8s.repo.gpkg.io
         repository: autoscaling/vpa-recommender
-        tag: 1.7.1@sha256:89cea705535f9d8df6e62d5084916ec447e85d64369cfff2f7c6ac9d1cc5cd1e
+        tag: 1.7.3@sha256:3b207e6e719e8a88b96b5777afa6f6fb261e73669fa39f487c04560d85bf2e7d
     updater:
       image:
         registry: k8s.repo.gpkg.io
         repository: autoscaling/vpa-updater
-        tag: 1.7.1@sha256:feb42a5269708d065d5a43c5379d0e4700c3eca333231723d6a7c24f222ab446
+        tag: 1.7.3@sha256:666e5fe1b933c85c0bc01dfca9cd7fac93bcc5618072e32d6bece16b77e39d14
     admission_controller:
       image:
         registry: k8s.repo.gpkg.io
         repository: autoscaling/vpa-admission-controller
-        tag: 1.7.1@sha256:be29624f7f12a0b6f7fe18e2e042195eb6e39ae37d4490000f2643a480873572
+        tag: 1.7.3@sha256:404b5e7389ae85881c8e06147035244c9f0aa366d5b1b10cbb1ca8eda72ee07e
   app_goldilocks:
     goldilocks:
       image:
         registry: gcp.repo.gpkg.io
         repository: fairwinds-ops/oss/goldilocks
-        tag: "v4.16.2"
+        tag: "v4.16.2@sha256:c46d846d31190b034a76ca4b1191a9e1601ac3f32c3a086f23fb1f49662afc88"
 
   app_backup_and_exports:
     vault_backup_validator:
@@ -506,13 +562,13 @@ container_images:
       image:
         registry: ghcr.repo.gpkg.io
         repository: glueops/cluster-information-help-page-html
-        tag: v4.30.2@sha256:ccd43ecafd24ced075fe66182b749c8247fc2c1dcb9e0a395994d4642cbc70c4
+        tag: v4.31.0@sha256:0c4903305aca8cc4cd618bde10c897b249639f6bf422d4d25392d531c21470ed
   app_dex:
     dex:
       image:
         registry: ghcr.repo.gpkg.io
         repository: dexidp/dex
-        tag: v2.45.1@sha256:8499afd690c437f52301efd2b05b2455da5bd2dfc20332cd697dc9937f808462
+        tag: v2.46.1@sha256:65b72ca0f4b0bf6d4ada84ec21da8851782563404ac7b8f926923d27ceced9ab
   # consumed by GlueOps/k8s-monitoring-helm through application-monitoring.yaml (pulled via the gpkg.io mirrors)
   app_kube_prometheus_stack:
     grafana:
@@ -561,13 +617,13 @@ container_images:
       image:
         registry: quay.repo.gpkg.io
         repository: openbao/openbao
-        tag: 2.6.2@sha256:11fd73a2102cda9c55d5d881a8c3210303146a7ec1e8ac76f526e175c6d24641
+        tag: 2.6.5@sha256:09f1eaaee351c329d75a5a89654d6e1ad4792998650c3cbf0c3513a76d9d9b6e
   app_metacontroller:
     metacontroller:
       image:
         registry: ghcr.repo.gpkg.io
         repository: metacontroller/metacontroller
-        tag: v4.17.2@sha256:d7a55ebc70b45c2497e9fb5b1d42aae72a8c03545f66a43d9e58583b79cae12d #this might need to be updated manually because of renovatebot errors
+        tag: v4.17.6@sha256:1c083f7587130f611dc1330b898c49d78cc223674570c223b8081d7ca4b197dd #this might need to be updated manually because of renovatebot errors
   app_keda:
     keda:
       image:
@@ -593,21 +649,21 @@ container_images:
   app_ingress_nginx:
     controller:
       image:
-        registry: k8s.repo.gpkg.io
-        repository: ingress-nginx/controller
-        tag: v1.15.1@sha256:594ceea76b01c592858f803f9ff4d2cb40542cae2060410b2c95f75907d659e1
+        registry: ghcr.repo.gpkg.io
+        repository: glueops/ingress-nginx/controller
+        tag: v1.15.16@sha256:5419e593f58df147c7d2397e38941fce87c7fd4d5f12651f1aadb2951bc57323
   app_oauth2_proxy:
     oauth2_proxy:
       image:
         registry: quay.repo.gpkg.io
         repository: oauth2-proxy/oauth2-proxy
-        tag: v7.15.4@sha256:b1b2021fe8f4004573e8d690dec6c7bb29cc44364572cf8510a05bf3a0ae2ded
+        tag: v7.15.5@sha256:8498b0d0ef0a7b29686414000a08aee467f02d0299c9ed1e006a8f33fc017916
   app_curlimages:
     curl:
       image:
         registry: dockerhub.repo.gpkg.io
         repository: curlimages/curl
-        tag: 8.22.0@sha256:58adaa4e8dca9c988bae2aba4ab3434a0bb2da16bbe3f92dec39ec7785166777
+        tag: 8.23.0@sha256:3fb7e13e5d179a845c97d78204f3f1064d1907037f26a3ebf91710571151fd93
   app_gluekube_ccm:
     gluekube_ccm:
       image:
