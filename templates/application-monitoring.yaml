@@ -39,6 +39,8 @@ spec:
     helm:
       values: |
         captain_domain: '{{ .Values.captain_domain }}'
+        base_registries:
+          {{- toYaml .Values.base_registries | nindent 10 }}
         host_network:
           enabled: {{ .Values.host_network.enabled }}
           kube_pometheus_stack:
