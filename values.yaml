@@ -490,7 +490,7 @@ container_images:
       image:
         registry: ghcr.repo.gpkg.io
         repository: glueops/cluster-information-help-page-html
-        tag: v4.31.0@sha256:0c4903305aca8cc4cd618bde10c897b249639f6bf422d4d25392d531c21470ed
+        tag: v4.34.0@sha256:8978b6c6d71d321f4ed7af9b8b2b14ad71549ecb8d820355c68c5ff01c21601a
   app_dex:
     dex:
       image:
