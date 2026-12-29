@@ -30,7 +30,6 @@ spec:
     helm:
       values: |-
           {{- toYaml .Values.glueops_node_and_tolerations | nindent 10 }}
-          proxyVarsAsSecrets: false
           global:
             imageRegistry: {{ .Values.base_registries.quay_io }}
           image:
@@ -47,12 +46,13 @@ spec:
             hosts:
               - oauth2.{{ .Values.captain_domain }}
           config:
+            # Kept in a Secret; configFile ends up in a ConfigMap.
+            clientID: oauth2-proxy
+            clientSecret: "{{ .Values.dex.oauth2.client_secret }}"
+            cookieSecret: "{{ .Values.dex.oauth2.cookie_secret }}"
             configFile: |-
-              cookie_secret="{{ .Values.dex.oauth2.cookie_secret }}"
               cookie_domains=".{{ .Values.captain_domain }}"
               whitelist_domains=[".{{ .Values.captain_domain }}"]
-              client_id="oauth2-proxy"
-              client_secret="{{ .Values.dex.oauth2.client_secret }}"
               # Changed to true since Traefik is providing HTTPS at the edge
               cookie_secure=true
               email_domains=[ "*" ]
