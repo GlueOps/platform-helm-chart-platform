@@ -8,12 +8,12 @@ This chart deploys the GlueOps Platform
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| argocd_extension_backend.grafana_apm_dashboard | string | `""` | OpenTelemetry APM dashboard UID. Blank disables the link. |
-| argocd_extension_backend.grafana_k8s_overview_dashboard | string | `""` | Kubernetes Overview dashboard UID. Blank disables the link. |
-| argocd_extension_backend.grafana_k8s_pod_dashboard | string | `""` | Kubernetes Pod Overview dashboard UID. Blank disables the link. |
-| argocd_extension_backend.grafana_loki_ds_uid | string | `""` | Loki datasource UID. Blank falls back to the classic workload-logs dashboard. |
-| argocd_extension_backend.grafana_prometheus_ds_uid | string | `""` | Prometheus datasource UID. Blank falls back to the classic dashboard. |
-| argocd_extension_backend.grafana_tempo_ds_uid | string | `""` | Tempo datasource UID. Blank falls back to the classic dashboard. |
+| argocd_extension_backend.grafana_apm_dashboard | string | `"apm-overview"` | APM Overview dashboard. Blank hides the link. |
+| argocd_extension_backend.grafana_k8s_overview_dashboard | string | `"kubernetes-overview"` | Kubernetes Overview dashboard. Blank hides the link. |
+| argocd_extension_backend.grafana_k8s_pod_dashboard | string | `"kubernetes-pod-overview"` | Kubernetes Pod Overview dashboard. Blank hides the link. |
+| argocd_extension_backend.grafana_loki_ds_uid | string | `"loki"` | Loki data source, for the Logs link. |
+| argocd_extension_backend.grafana_prometheus_ds_uid | string | `"prometheus"` | Prometheus data source, for the Metrics link. |
+| argocd_extension_backend.grafana_tempo_ds_uid | string | `"tempo"` | Tempo data source, for the Traces link. |
 | base_registries.docker_io | string | `"dockerhub.repo.gpkg.io"` |  |
 | base_registries.ghcr_io | string | `"ghcr.repo.gpkg.io"` |  |
 | base_registries.public_ecr_aws | string | `"ecr.repo.gpkg.io"` |  |
