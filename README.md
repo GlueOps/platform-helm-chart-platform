@@ -57,7 +57,7 @@ This chart deploys the GlueOps Platform
 | container_images.app_cert_manager.webhook.image.tag | string | `"v1.21.3@sha256:055ac8e9de6a0ba6763794838fe38944acc650f68ebe1b01dd8be079e580f458"` |  |
 | container_images.app_cluster_info_page.cluster_information_help_page_html.image.registry | string | `"ghcr.repo.gpkg.io"` |  |
 | container_images.app_cluster_info_page.cluster_information_help_page_html.image.repository | string | `"glueops/cluster-information-help-page-html"` |  |
-| container_images.app_cluster_info_page.cluster_information_help_page_html.image.tag | string | `"v4.31.0@sha256:0c4903305aca8cc4cd618bde10c897b249639f6bf422d4d25392d531c21470ed"` |  |
+| container_images.app_cluster_info_page.cluster_information_help_page_html.image.tag | string | `"v4.34.0@sha256:8978b6c6d71d321f4ed7af9b8b2b14ad71549ecb8d820355c68c5ff01c21601a"` |  |
 | container_images.app_curlimages.curl.image.registry | string | `"dockerhub.repo.gpkg.io"` |  |
 | container_images.app_curlimages.curl.image.repository | string | `"curlimages/curl"` |  |
 | container_images.app_curlimages.curl.image.tag | string | `"8.23.0@sha256:3fb7e13e5d179a845c97d78204f3f1064d1907037f26a3ebf91710571151fd93"` |  |
@@ -249,6 +249,7 @@ This chart deploys the GlueOps Platform
 | traefik.shared_helm_values.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[0].podAffinityTerm.topologyKey | string | `"kubernetes.io/hostname"` |  |
 | traefik.shared_helm_values.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[0].weight | int | `100` |  |
 | traefik.shared_helm_values.api.dashboard | bool | `true` |  |
+| traefik.shared_helm_values.experimental.plugins.redirectErrors.hash | string | `"64d9393dac475253afdf6d2411ec070836259de9e686d3e405151483d03be343"` |  |
 | traefik.shared_helm_values.experimental.plugins.redirectErrors.moduleName | string | `"github.com/indivisible/redirecterrors"` |  |
 | traefik.shared_helm_values.experimental.plugins.redirectErrors.version | string | `"v0.1.0"` |  |
 | traefik.shared_helm_values.image.registry | string | `"dockerhub.repo.gpkg.io"` |  |

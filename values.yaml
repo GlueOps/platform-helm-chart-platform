@@ -180,6 +180,9 @@ traefik:
         redirectErrors:
           moduleName: github.com/indivisible/redirecterrors
           version: "v0.1.0"
+          # sha256 of https://plugins.traefik.io/public/download/<moduleName>/<version>. Update it together with the version:
+          # on a mismatch Traefik starts without the plugin, and sites behind the OAuth2 login return 404.
+          hash: "64d9393dac475253afdf6d2411ec070836259de9e686d3e405151483d03be343"
     image:
       registry: dockerhub.repo.gpkg.io
       repository: traefik
@@ -533,7 +536,7 @@ container_images:
       image:
         registry: ghcr.repo.gpkg.io
         repository: glueops/cluster-information-help-page-html
-        tag: v4.31.0@sha256:0c4903305aca8cc4cd618bde10c897b249639f6bf422d4d25392d531c21470ed
+        tag: v4.34.0@sha256:8978b6c6d71d321f4ed7af9b8b2b14ad71549ecb8d820355c68c5ff01c21601a
   app_dex:
     dex:
       image:

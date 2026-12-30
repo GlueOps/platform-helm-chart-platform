@@ -1,5 +1,25 @@
-# Old findings in the git history, checked on 2026-12-27: made-up example credentials and public repository addresses.
-# One line per finding, so anything new is still reported.
+# Known false alarms, as file:rule:line: made-up example values that TERRAFORM.md used to have, public Helm repository addresses
+# and a template. The TERRAFORM.md entries are for the git history, which DragonGuard reads too: keep placeholders in that file.
+TERRAFORM.md:generic-api-key:7
+TERRAFORM.md:generic-api-key:8
+TERRAFORM.md:generic-api-key:9
+TERRAFORM.md:generic-api-key:10
+TERRAFORM.md:generic-api-key:12
+TERRAFORM.md:generic-api-key:14
+TERRAFORM.md:generic-api-key:16
+TERRAFORM.md:generic-api-key:18
+TERRAFORM.md:generic-api-key:20
+TERRAFORM.md:generic-api-key:25
+TERRAFORM.md:aws-access-token:11
+TERRAFORM.md:aws-access-token:13
+TERRAFORM.md:aws-access-token:15
+TERRAFORM.md:aws-access-token:17
+TERRAFORM.md:aws-access-token:19
+templates/application-captain-manifests.yaml:kubernetes-secret-yaml:35
+templates/argocd-repositories-setup.yaml:kubernetes-secret-yaml:2
+templates/argocd-repositories-setup.yaml:kubernetes-secret-yaml:17
+templates/argocd-repositories-setup.yaml:kubernetes-secret-yaml:32
+# The same, for older commits.
 0ef728b292bba43f0bca92a218276d8aa27b5433:templates/customer-repos.yaml:kubernetes-secret-yaml:2
 7706e7993f0475ebcf9e3239eb380cd8b139d7db:templates/customer-configs.yaml:kubernetes-secret-yaml:17
 939b94c0be8c2557c1ef91d90eece5a9f07b2daa:templates/repositories-setup.yaml:kubernetes-secret-yaml:27
