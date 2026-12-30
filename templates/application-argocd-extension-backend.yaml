@@ -245,14 +245,16 @@ spec:
           # which is not always $env. Reads are gated by ALLOWED_DEST_NAMESPACES
           # in the backend.
           #
-          # pods:list is deliberately NOT granted: the backend only uses it to
-          # preselect a running pod in the Pod Overview link.
+          # pods: to preselect a running pod in the Pod Overview link.
           - |-
             apiVersion: rbac.authorization.k8s.io/v1
             kind: ClusterRole
             metadata:
               name: glueops-core-argocd-extension-backend-workloads
             rules:
+              - apiGroups: [""]
+                resources: ["pods"]
+                verbs: ["list"]
               - apiGroups: ["apps"]
                 resources: ["deployments", "statefulsets", "daemonsets"]
                 verbs: ["list"]
