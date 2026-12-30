@@ -245,8 +245,8 @@ spec:
           # which is not always $env. Reads are gated by ALLOWED_DEST_NAMESPACES
           # in the backend.
           #
-          # pods:list is deliberately NOT granted: v0.1.4 never lists pods. Add it
-          # back when bumping to a release whose var-pod resolution needs it.
+          # pods:list is deliberately NOT granted: the backend only uses it to
+          # preselect a running pod in the Pod Overview link.
           - |-
             apiVersion: rbac.authorization.k8s.io/v1
             kind: ClusterRole
