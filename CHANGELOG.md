@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.88.0](https://github.com/GlueOps/platform-helm-chart-platform/compare/v0.87.0...v0.88.0) (2026-12-30)
+
+
+### Features
+
+* **deps:** update ghcr.repo.gpkg.io/glueops/cluster-information-help-page-html docker tag to v4.34.0 ([#1691](https://github.com/GlueOps/platform-helm-chart-platform/issues/1691)) ([39057eb](https://github.com/GlueOps/platform-helm-chart-platform/commit/39057ebcd44b57b07d54cd9432ccb3ee38e1aed8))
+
+
+### Bug Fixes
+
+* **oauth2-proxy:** keep the client and cookie secrets out of the ConfigMap ([#1692](https://github.com/GlueOps/platform-helm-chart-platform/issues/1692)) ([50b3215](https://github.com/GlueOps/platform-helm-chart-platform/commit/50b32153d3a0460aba273dbad8ceb72caf0cf8d4))
+* **traefik:** pin the checksum of the redirectErrors plugin ([#1688](https://github.com/GlueOps/platform-helm-chart-platform/issues/1688)) ([9d1fe5a](https://github.com/GlueOps/platform-helm-chart-platform/commit/9d1fe5ad8efd6cdabbd42e9d155183cefa849e86))
+
+
+### Continuous Integration
+
+* accept DragonGuard's known false alarms ([#1693](https://github.com/GlueOps/platform-helm-chart-platform/issues/1693)) ([dba7346](https://github.com/GlueOps/platform-helm-chart-platform/commit/dba7346f8a7c5e2f1eb3279cdfcb0081150314bd))
+
 ## [0.87.0](https://github.com/GlueOps/platform-helm-chart-platform/compare/v0.86.0...v0.87.0) (2026-12-23)
 
 
