@@ -145,11 +145,9 @@ spec:
               value: "/api/search"
             TEMPO_BASE_URL:
               value: ""
-            # Thanos, from the OTel monitoring stack. Absent on clusters still on
-            # kube-prometheus-stack; tolerated because only the backend's Prometheus
-            # proxy route reads it and the UI never calls that route.
+            # Off: the route answers any query for the whole cluster, and the panel doesn't use it.
             PROMETHEUS_BASE_URL:
-              value: "http://glueops-core-thanos-query.glueops-core-monitoring.svc.cluster.local:9090"
+              value: ""
             GRAFANA_BASE_URL:
               value: "https://grafana.{{ .Values.captain_domain }}"
             VAULT_BASE_URL:
