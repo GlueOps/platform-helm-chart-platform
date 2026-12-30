@@ -36,7 +36,7 @@ data:
   insecure: dHJ1ZQ== # true
   name: Y2FwdGFpbi1tYW5pZmVzdHM= # captain-manifests
   project: Z2x1ZW9wcy1jb3Jl # glueops-core
-  type: Z2l0 # git
+  type: Z2l0 # git gitleaks:allow
   url: {{ .Values.captain_repo.ssh_clone_url | b64enc }}
   sshPrivateKey: {{ .Values.captain_repo.private_b64enc_deploy_key }}
 kind: Secret
