@@ -372,17 +372,17 @@ base_registries:
 # Grafana links in the GlueOps panel of the Argo CD UI. The values are ids of data sources (k8s-monitoring-helm) and dashboards
 # (grafana-dashboards-helm). Without a data source id, that link doesn't work for customers.
 argocd_extension_backend:
-  # -- Prometheus data source, for the Metrics link.
+  # -- Prometheus data source, for the All metrics and Pods links.
   grafana_prometheus_ds_uid: "prometheus"
   # -- Tempo data source, for the Traces link.
   grafana_tempo_ds_uid: "tempo"
   # -- Loki data source, for the Logs link.
   grafana_loki_ds_uid: "loki"
-  # -- APM Overview dashboard. Blank hides the link.
+  # -- APM Overview dashboard, for the Requests link. Blank hides it.
   grafana_apm_dashboard: "apm-overview"
-  # -- Kubernetes Overview dashboard. Blank hides the link.
+  # -- Kubernetes Overview dashboard, for the All apps link. Blank hides it.
   grafana_k8s_overview_dashboard: "kubernetes-overview"
-  # -- Kubernetes Pod Overview dashboard. Blank hides the link.
+  # -- Kubernetes Pod Overview dashboard, for the Pods link. Blank hides it.
   grafana_k8s_pod_dashboard: "kubernetes-pod-overview"
 
 # glueops-core-inventory-agent (internal-GlueOps/issues#526): read-only CronJob that

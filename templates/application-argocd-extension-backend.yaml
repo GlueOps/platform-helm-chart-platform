@@ -243,7 +243,7 @@ spec:
           # which is not always $env. Reads are gated by ALLOWED_DEST_NAMESPACES
           # in the backend.
           #
-          # pods: to preselect a running pod in the Pod Overview link.
+          # pods: to preselect a running pod in the Pods link.
           - |-
             apiVersion: rbac.authorization.k8s.io/v1
             kind: ClusterRole
