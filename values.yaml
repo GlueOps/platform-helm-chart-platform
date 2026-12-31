@@ -430,7 +430,7 @@ container_images:
       image:
         registry: ghcr.repo.gpkg.io
         repository: glueops/argocd-extension-backend-api
-        tag: v0.3.0@sha256:b4872d1f5b5746c935848a65e544cd28c04bb5980ddccb8417113f6d3ad7fe58
+        tag: v0.4.0@sha256:fddace6f00fdd23fac621f6d9c67e43b3a544176f77f65d4306777968f7cd9e2
   app_inventory_agent:
     inventory_agent:
       image:
