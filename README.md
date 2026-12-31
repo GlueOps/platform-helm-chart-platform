@@ -222,7 +222,7 @@ This chart deploys the GlueOps Platform
 | loki.storage | string | `nil` | https://grafana.com/docs/loki/latest/configure/#storage_config — `bucketNames`, `type: s3`, `s3: {...}` |
 | nginx.controller_replica_count | string | `"placeholder_nginx_controller_replica_count"` | number of replicas for ingress controller |
 | nginx.public_lb.enabled | string | `"placeholder_nginx_enable_public_lb"` |  |
-| prometheus.volume_claim_storage_request | string | `"50"` | Volume of storage requested for each Prometheus PVC, in Gi (2 replicas). Retention is short (1d / 10GB); long-term metrics live in Thanos object storage. |
+| prometheus.sizeLimit | string | `"15Gi"` | Disk space of each Prometheus on its node (emptyDir, 2 replicas). Retention is short (1d / 10GB); long-term metrics live in Thanos object storage. Keep it well above 10GB. |
 | pull_request_bot.watch_for_apps_delay_seconds | string | `"10"` | number of seconds to wait before checking ArgoCD for new applications |
 | tempo.compaction_block_retention | string | `"168h"` | how long the compactor keeps trace blocks |
 | tempo.storage | string | `nil` | https://grafana.com/docs/tempo/latest/configuration/#storage — `backend: s3`, `s3: {...}` |

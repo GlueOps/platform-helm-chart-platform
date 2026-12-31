@@ -150,9 +150,9 @@ tempo:
   compaction_block_retention: "168h"
 
 prometheus:
-  # -- Volume of storage requested for each Prometheus PVC, in Gi (2 replicas). Retention is short (1d / 10GB);
-  # long-term metrics live in Thanos object storage.
-  volume_claim_storage_request: "50"
+  # -- Disk space of each Prometheus on its node (emptyDir, 2 replicas). Retention is short (1d / 10GB); long-term
+  # metrics live in Thanos object storage. Keep it well above 10GB.
+  sizeLimit: "15Gi"
 
 vault:
   # -- Volume of storage requested for each Vault Data PVC, in Gi
