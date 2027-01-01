@@ -218,7 +218,6 @@ This chart deploys the GlueOps Platform
 | inventory_agent.send_gzip | bool | `true` | gzip the snapshot body (Content-Encoding: gzip). Set false only if the receiver cannot decompress; the payload size cap then applies to the uncompressed body. |
 | inventory_agent.start_jitter_seconds | int | `480` | Each run waits a random 0..N seconds before collecting, so the fleet's snapshots reach the receiver spread across the interval instead of all at :00/:15/:30/:45. 0 turns it off; at most 840 (14m), and the job deadline grows with it. |
 | kubeadm.enabled | string | `"placeholder_enable_kubeadm_cluster"` |  |
-| loki.chunkConfig | object | `{"allocatedMemory":2024,"batchSize":2,"maxItemMemory":2,"parallelism":2,"replicas":2,"writebackBuffer":1000,"writebackParallelism":1,"writebackSizeLimit":"500MB"}` | memcached chunk cache sizing. https://docs.memcached.org/advisories/grafanaloki/ and https://grafana.com/blog/2023/08/23/how-we-scaled-grafana-cloud-logs-memcached-cluster-to-50tb-and-improved-reliability/ |
 | loki.storage | string | `nil` | https://grafana.com/docs/loki/latest/configure/#storage_config — `bucketNames`, `type: s3`, `s3: {...}` |
 | nginx.controller_replica_count | string | `"placeholder_nginx_controller_replica_count"` | number of replicas for ingress controller |
 | nginx.public_lb.enabled | string | `"placeholder_nginx_enable_public_lb"` |  |

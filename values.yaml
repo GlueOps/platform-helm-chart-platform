@@ -125,17 +125,6 @@ loki:
   # -- https://grafana.com/docs/loki/latest/configure/#storage_config — `bucketNames`, `type: s3`, `s3: {...}`
   storage:
     #placeholder_loki_storage: {}
-  # -- memcached chunk cache sizing. https://docs.memcached.org/advisories/grafanaloki/ and
-  # https://grafana.com/blog/2023/08/23/how-we-scaled-grafana-cloud-logs-memcached-cluster-to-50tb-and-improved-reliability/
-  chunkConfig:
-    replicas: 2
-    maxItemMemory: 2
-    allocatedMemory: 2024
-    batchSize: 2
-    parallelism: 2
-    writebackParallelism: 1
-    writebackBuffer: 1000
-    writebackSizeLimit: 500MB
 
 thanos:
   # -- https://thanos.io/tip/thanos/storage.md/ — `type: s3`, `config: {bucket, endpoint, access_key, secret_key}`
