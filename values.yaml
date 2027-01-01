@@ -138,6 +138,10 @@ tempo:
   # -- how long the compactor keeps trace blocks
   compaction_block_retention: "168h"
 
+# -- CPU and memory per container of the monitoring stack, from the `monitoring_resources` input of main.tf. Names and defaults:
+# `monitoring_resources` in the values of the glueops-monitoring chart (GlueOps/k8s-monitoring-helm).
+monitoring_resources: {} #placeholder_monitoring_resources
+
 prometheus:
   # -- Disk space of each Prometheus on its node (emptyDir, 2 replicas). Retention is short (1d / 10GB); long-term
   # metrics live in Thanos object storage. Keep it well above 10GB.

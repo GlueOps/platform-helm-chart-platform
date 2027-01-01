@@ -263,10 +263,24 @@ variable "tempo_storage" {
   nullable    = false
 }
 
+variable "monitoring_resources" {
+  description = "CPU and memory per container of the monitoring stack: group > container > cpu_request, cpu_limit, memory_request, memory_limit. Names and defaults: `monitoring_resources` in the values of the glueops-monitoring chart (GlueOps/k8s-monitoring-helm)"
+  type        = any
+  default     = {}
+  nullable    = false
+}
+
+locals {
+  # Without what is not set: Helm deletes a chart's default when it gets null.
+  monitoring_resources = { for group, containers in var.monitoring_resources : group => {
+    for name, settings in containers : name => { for k, v in settings : k => v if v != null } if settings != null
+  } if containers != null }
+}
+
 
 output "helm_values" {
 
-  value = replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(
+  value = replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(
 
     replace(
       data.local_file.platform_values_template.content,
@@ -303,6 +317,7 @@ output "helm_values" {
     "#placeholder_loki_storage: {}", indent(4, chomp(yamlencode(yamldecode(var.loki_storage))))),
     "#placeholder_thanos_storage: {}", indent(4, chomp(yamlencode(yamldecode(var.thanos_storage))))),
     "#placeholder_tempo_storage: {}", indent(4, chomp(yamlencode(yamldecode(var.tempo_storage))))),
+    "{} #placeholder_monitoring_resources", jsonencode(local.monitoring_resources)),
     "placeholder_dex_github_client_id", var.dex_github_client_id),
     "placeholder_dex_github_client_secret", var.dex_github_client_secret),
     "placeholder_dex_argocd_client_secret", var.dex_argocd_client_secret),

@@ -219,6 +219,7 @@ This chart deploys the GlueOps Platform
 | inventory_agent.start_jitter_seconds | int | `480` | Each run waits a random 0..N seconds before collecting, so the fleet's snapshots reach the receiver spread across the interval instead of all at :00/:15/:30/:45. 0 turns it off; at most 840 (14m), and the job deadline grows with it. |
 | kubeadm.enabled | string | `"placeholder_enable_kubeadm_cluster"` |  |
 | loki.storage | string | `nil` | https://grafana.com/docs/loki/latest/configure/#storage_config — `bucketNames`, `type: s3`, `s3: {...}` |
+| monitoring_resources | object | `{}` | CPU and memory per container of the monitoring stack, from the `monitoring_resources` input of main.tf. Names and defaults: `monitoring_resources` in the values of the glueops-monitoring chart (GlueOps/k8s-monitoring-helm). |
 | nginx.controller_replica_count | string | `"placeholder_nginx_controller_replica_count"` | number of replicas for ingress controller |
 | nginx.public_lb.enabled | string | `"placeholder_nginx_enable_public_lb"` |  |
 | prometheus.sizeLimit | string | `"15Gi"` | Disk space of each Prometheus on its node (emptyDir, 2 replicas). Retention is short (1d / 10GB); long-term metrics live in Thanos object storage. Keep it well above 10GB. |
