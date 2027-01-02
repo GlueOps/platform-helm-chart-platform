@@ -24,7 +24,7 @@ spec:
         maxDuration: 3m0s
       limit: 10
   source:
-    repoURL: quay.io/jetstack/charts
+    repoURL: {{ .Values.base_registries.quay_io }}/jetstack/charts
     chart: cert-manager
     targetRevision: v1.21.3
     helm:

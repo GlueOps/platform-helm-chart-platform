@@ -24,7 +24,7 @@ spec:
         maxDuration: 3m0s
       limit: 5
   source:
-    repoURL: 'https://oauth2-proxy.github.io/manifests'
+    repoURL: {{ .Values.base_registries.ghcr_io }}/oauth2-proxy/charts
     chart: oauth2-proxy
     targetRevision: 10.7.1
     helm:

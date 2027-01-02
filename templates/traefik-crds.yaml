@@ -37,9 +37,9 @@ spec:
     # Best place for these middlewares is usually your *existing Traefik helm release app*.
     # If you already have the Traefik chart installed elsewhere, move the extraObjects block
     # into that Traefik app’s values instead of creating a second Traefik release here.
-    - repoURL: https://helm.gpkg.io/project-template
+    - repoURL: {{ .Values.base_registries.ghcr_io }}/glueops/project-template-helm-chart-app
       chart: app
-      targetRevision: 0.17.1
+      targetRevision: 0.19.0
       helm:
         values: |
           appName: '{{ .Release.Name }}'

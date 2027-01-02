@@ -20,7 +20,7 @@ spec:
         maxDuration: 3m0s
       limit: 5
   source:
-    repoURL: 'https://github.com/kubernetes-sigs/descheduler.git'
+    repoURL: 'https://repo.gpkg.io/repository/git/github.com/kubernetes-sigs/descheduler'
     path: charts/descheduler
     targetRevision: v0.37.0
     helm:

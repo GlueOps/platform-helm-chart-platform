@@ -25,7 +25,7 @@ spec:
     - CreateNamespace=true
     - Prune=true
   source:
-    repoURL: https://charts.dexidp.io
+    repoURL: {{ .Values.base_registries.ghcr_io }}/dexidp/helm-charts
     chart: dex
     targetRevision: 0.26.0
     helm:

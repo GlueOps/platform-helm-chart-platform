@@ -1,25 +1,26 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "ignoreDeps": [
-    "/openbao/charts/openbao",
-    "/external-secrets/charts/external-secrets",
-    "/glueops/system-upgrade-controller/system-upgrade-controller"
-  ],
   "customManagers": [
     {
-      "description": "Argo CD apps whose chart repoURL is {{ .Values.base_registries.ghcr_io }}/...: Renovate strips the template, so the argocd manager looks up an empty registry (ignored above). Track these charts against upstream GHCR instead.",
+      "description": "Argo CD apps whose chart repoURL starts with {{ .Values.base_registries.ghcr_io }} or quay_io: Renovate strips the template, so the argocd manager looks up an empty registry (disabled below). Track these charts against the upstream registry instead. chart and targetRevision must follow repoURL directly, without comments between them.",
       "customType": "regex",
-      "managerFilePatterns": ["/^templates/application-(vault|external-secrets|system-upgrade-controller)\\.yaml$/"],
+      "managerFilePatterns": ["/^templates/.+\\.yaml$/"],
       "matchStrings": [
-        "repoURL: \\{\\{ \\.Values\\.base_registries\\.ghcr_io \\}\\}/(?<repo>\\S+)\\s+chart: (?<chart>\\S+)\\s+targetRevision: (?<currentValue>\\S+)"
+        "repoURL: \\{\\{ \\.Values\\.base_registries\\.(?<reg>ghcr|quay)_io \\}\\}/(?<repo>\\S+)\\s+chart: (?<chart>\\S+)\\s+targetRevision: (?<currentValue>\\S+)"
       ],
-      "packageNameTemplate": "ghcr.io/{{{repo}}}/{{{chart}}}",
+      "packageNameTemplate": "{{{reg}}}.io/{{{repo}}}/{{{chart}}}",
       "depNameTemplate": "{{{chart}}}",
       "datasourceTemplate": "docker",
       "versioningTemplate": "semver"
     }
   ],
   "packageRules": [
+    {
+      "description": "Charts with a templated repoURL: the regex manager above tracks them.",
+      "matchManagers": ["argocd"],
+      "matchPackageNames": ["/^\\//"],
+      "enabled": false
+    },
     {
       "description": "Ignore platform-managed monitoring/logging Argo CD app manifests (chart versions are bumped via the platform release process, not Renovate). Scoped to this repo only.",
       "matchFileNames": [
@@ -48,11 +49,6 @@
     {
       "description": "Helm only accepts a chart version in targetRevision, not a digest, so never pin digests for the regex-tracked charts above.",
       "matchManagers": ["custom.regex"],
-      "matchFileNames": [
-        "templates/application-vault.yaml",
-        "templates/application-external-secrets.yaml",
-        "templates/application-system-upgrade-controller.yaml"
-      ],
       "pinDigests": false
     },
     {
