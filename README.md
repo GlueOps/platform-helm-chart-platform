@@ -8,6 +8,12 @@ This chart deploys the GlueOps Platform
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
+| argocd_extension_backend.grafana_apm_dashboard | string | `"apm-overview"` | APM Overview dashboard, for the Requests link. Blank hides it. |
+| argocd_extension_backend.grafana_k8s_overview_dashboard | string | `"kubernetes-overview"` | Kubernetes Overview dashboard, for the All apps link. Blank hides it. |
+| argocd_extension_backend.grafana_k8s_pod_dashboard | string | `"kubernetes-pod-overview"` | Kubernetes Pod Overview dashboard, for the Pods link. Blank hides it. |
+| argocd_extension_backend.grafana_loki_ds_uid | string | `"loki"` | Loki data source, for the Logs link. |
+| argocd_extension_backend.grafana_prometheus_ds_uid | string | `"prometheus"` | Prometheus data source, for the All metrics and Pods links. |
+| argocd_extension_backend.grafana_tempo_ds_uid | string | `"tempo"` | Tempo data source, for the Traces link. |
 | base_registries.docker_io | string | `"dockerhub.repo.gpkg.io"` |  |
 | base_registries.ghcr_io | string | `"ghcr.repo.gpkg.io"` |  |
 | base_registries.public_ecr_aws | string | `"ecr.repo.gpkg.io"` |  |
@@ -19,6 +25,9 @@ This chart deploys the GlueOps Platform
 | certManager.aws_accessKey | string | `"placeholder_certmanager_aws_access_key"` | Part of `certmanager_iam_credentials` output from terraform-module-cloud-multy-prerequisites: https://github.com/GlueOps/terraform-module-cloud-multy-prerequisites |
 | certManager.aws_region | string | `"placeholder_aws_region"` | Should be the same `primary_region` you used in: https://github.com/GlueOps/terraform-module-cloud-multy-prerequisites |
 | certManager.aws_secretKey | string | `"placeholder_certmanager_aws_secret_key"` | Part of `certmanager_iam_credentials` output from terraform-module-cloud-multy-prerequisites: https://github.com/GlueOps/terraform-module-cloud-multy-prerequisites |
+| container_images.app_argocd_extension_backend.argocd_extension_backend.image.registry | string | `"ghcr.repo.gpkg.io"` |  |
+| container_images.app_argocd_extension_backend.argocd_extension_backend.image.repository | string | `"glueops/argocd-extension-backend-api"` |  |
+| container_images.app_argocd_extension_backend.argocd_extension_backend.image.tag | string | `"v0.4.0@sha256:fddace6f00fdd23fac621f6d9c67e43b3a544176f77f65d4306777968f7cd9e2"` |  |
 | container_images.app_backup_and_exports.backup_tools.image.registry | string | `"ghcr.repo.gpkg.io"` |  |
 | container_images.app_backup_and_exports.backup_tools.image.repository | string | `"glueops/backup-tools"` |  |
 | container_images.app_backup_and_exports.backup_tools.image.tag | string | `"v2.18.0@sha256:c0a3f220c8425bed27acdc7e4bf58f9f8ae42effaf4ef66e25e8c77ae3f2f95d"` |  |
@@ -48,7 +57,7 @@ This chart deploys the GlueOps Platform
 | container_images.app_cert_manager.webhook.image.tag | string | `"v1.21.3@sha256:055ac8e9de6a0ba6763794838fe38944acc650f68ebe1b01dd8be079e580f458"` |  |
 | container_images.app_cluster_info_page.cluster_information_help_page_html.image.registry | string | `"ghcr.repo.gpkg.io"` |  |
 | container_images.app_cluster_info_page.cluster_information_help_page_html.image.repository | string | `"glueops/cluster-information-help-page-html"` |  |
-| container_images.app_cluster_info_page.cluster_information_help_page_html.image.tag | string | `"v4.31.0@sha256:0c4903305aca8cc4cd618bde10c897b249639f6bf422d4d25392d531c21470ed"` |  |
+| container_images.app_cluster_info_page.cluster_information_help_page_html.image.tag | string | `"v4.34.0@sha256:8978b6c6d71d321f4ed7af9b8b2b14ad71549ecb8d820355c68c5ff01c21601a"` |  |
 | container_images.app_curlimages.curl.image.registry | string | `"dockerhub.repo.gpkg.io"` |  |
 | container_images.app_curlimages.curl.image.repository | string | `"curlimages/curl"` |  |
 | container_images.app_curlimages.curl.image.tag | string | `"8.23.0@sha256:3fb7e13e5d179a845c97d78204f3f1064d1907037f26a3ebf91710571151fd93"` |  |
@@ -93,13 +102,7 @@ This chart deploys the GlueOps Platform
 | container_images.app_keda.metrics_apiserver.image.tag | string | `"2.20.2@sha256:27286536a8a775aeeee37a7e343f8ecebb27ebf680ee1181a4f99e82eefb253b"` |  |
 | container_images.app_kube_prometheus_stack.grafana.image.registry | string | `"dockerhub.repo.gpkg.io"` |  |
 | container_images.app_kube_prometheus_stack.grafana.image.repository | string | `"grafana/grafana"` |  |
-| container_images.app_kube_prometheus_stack.grafana.image.tag | string | `"10.4.19-security-01@sha256:5584505cb75be8cb14c19d7473a87e2675c68b34b546bc1923ef74300c337111"` |  |
-| container_images.app_loki.loki.image.registry | string | `"dockerhub.repo.gpkg.io"` |  |
-| container_images.app_loki.loki.image.repository | string | `"grafana/loki"` |  |
-| container_images.app_loki.loki.image.tag | string | `"2.9.10@sha256:35b02acc67654ddc38273e519b4f26f3967a907b9db5489af300c21f37ee1ae7"` |  |
-| container_images.app_loki_alert_group_controller.loki_alert_group_controller.image.registry | string | `"ghcr.repo.gpkg.io"` |  |
-| container_images.app_loki_alert_group_controller.loki_alert_group_controller.image.repository | string | `"glueops/metacontroller-operator-loki-rule-group"` |  |
-| container_images.app_loki_alert_group_controller.loki_alert_group_controller.image.tag | string | `"v0.4.6@sha256:61aa2e48fd5c2277551daca68f287e77530a357d280a8199a5db5724b255401c"` |  |
+| container_images.app_kube_prometheus_stack.grafana.image.tag | string | `"13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7"` |  |
 | container_images.app_metacontroller.metacontroller.image.registry | string | `"ghcr.repo.gpkg.io"` |  |
 | container_images.app_metacontroller.metacontroller.image.repository | string | `"metacontroller/metacontroller"` |  |
 | container_images.app_metacontroller.metacontroller.image.tag | string | `"v4.17.6@sha256:1c083f7587130f611dc1330b898c49d78cc223674570c223b8081d7ca4b197dd"` |  |
@@ -109,9 +112,6 @@ This chart deploys the GlueOps Platform
 | container_images.app_oauth2_proxy.oauth2_proxy.image.registry | string | `"quay.repo.gpkg.io"` |  |
 | container_images.app_oauth2_proxy.oauth2_proxy.image.repository | string | `"oauth2-proxy/oauth2-proxy"` |  |
 | container_images.app_oauth2_proxy.oauth2_proxy.image.tag | string | `"v7.15.5@sha256:8498b0d0ef0a7b29686414000a08aee467f02d0299c9ed1e006a8f33fc017916"` |  |
-| container_images.app_promtail.promtail.image.registry | string | `"dockerhub.repo.gpkg.io"` |  |
-| container_images.app_promtail.promtail.image.repository | string | `"grafana/promtail"` |  |
-| container_images.app_promtail.promtail.image.tag | string | `"2.9.10@sha256:63a2e57a5b1401109f77d36a49a637889d431280ed38f5f885eedcd3949e52cf"` |  |
 | container_images.app_pull_request_bot.pull_request_bot.image.registry | string | `"ghcr.repo.gpkg.io"` |  |
 | container_images.app_pull_request_bot.pull_request_bot.image.repository | string | `"glueops/pull-request-bot"` |  |
 | container_images.app_pull_request_bot.pull_request_bot.image.tag | string | `"v2.5.3@sha256:d7853d6d5222e066adfde535418e01b32d07a83eb5945c28245e43d3ac21449f"` |  |
@@ -215,14 +215,15 @@ This chart deploys the GlueOps Platform
 | inventory_agent.send_gzip | bool | `true` | gzip the snapshot body (Content-Encoding: gzip). Set false only if the receiver cannot decompress; the payload size cap then applies to the uncompressed body. |
 | inventory_agent.start_jitter_seconds | int | `480` | Each run waits a random 0..N seconds before collecting, so the fleet's snapshots reach the receiver spread across the interval instead of all at :00/:15/:30/:45. 0 turns it off; at most 840 (14m), and the job deadline grows with it. |
 | kubeadm.enabled | string | `"placeholder_enable_kubeadm_cluster"` |  |
-| loki.aws_accessKey | string | `"placeholder_loki_aws_access_key"` | Part of `loki_s3_iam_credentials` output from terraform-module-cloud-multy-prerequisites: https://github.com/GlueOps/terraform-module-cloud-multy-prerequisites |
-| loki.aws_region | string | `"placeholder_aws_region"` | Should be the same `primary_region` you used in: https://github.com/GlueOps/terraform-module-cloud-multy-prerequisites |
-| loki.aws_secretKey | string | `"placeholder_loki_aws_secret_key"` | Part of `loki_s3_iam_credentials` output from terraform-module-cloud-multy-prerequisites: https://github.com/GlueOps/terraform-module-cloud-multy-prerequisites |
-| loki.bucket | string | `"glueops-tenant-placeholder_tenant_key-placeholder_cluster_environment-loki-primary"` | Format: glueops-tenant-placeholder_tenant_key-placeholder_cluster_environment-loki-primary, Credentials found at `loki_credentials` of json output of terraform-module-cloud-multy-prerequisites |
+| loki.storage | string | `nil` | https://grafana.com/docs/loki/latest/configure/#storage_config — `bucketNames`, `type: s3`, `s3: {...}` |
+| monitoring_resources | object | `{}` | CPU and memory per container of the monitoring stack, from the `monitoring_resources` input of main.tf. Names and defaults: `monitoring_resources` in the values of the glueops-monitoring chart (GlueOps/k8s-monitoring-helm). |
 | nginx.controller_replica_count | string | `"placeholder_nginx_controller_replica_count"` | number of replicas for ingress controller |
 | nginx.public_lb.enabled | string | `"placeholder_nginx_enable_public_lb"` |  |
-| prometheus.volume_claim_storage_request | string | `"placeholder_prometheus_volume_claim_storage_request"` | Volume of storage requested for each Prometheus PVC, in Gi |
+| prometheus.sizeLimit | string | `"15Gi"` | Disk space of each Prometheus on its node (emptyDir, 2 replicas). Retention is short (1d / 10GB); long-term metrics live in Thanos object storage. Keep it well above 10GB. |
 | pull_request_bot.watch_for_apps_delay_seconds | string | `"10"` | number of seconds to wait before checking ArgoCD for new applications |
+| tempo.compaction_block_retention | string | `"168h"` | how long the compactor keeps trace blocks |
+| tempo.storage | string | `nil` | https://grafana.com/docs/tempo/latest/configuration/#storage — `backend: s3`, `s3: {...}` |
+| thanos.storage | string | `nil` | https://thanos.io/tip/thanos/storage.md/ — `type: s3`, `config: {bucket, endpoint, access_key, secret_key}` |
 | tls_cert_restore.aws_accessKey | string | `"placeholder_tls_cert_restore_aws_access_key"` | Part of `loki_log_exporter` output from terraform-module-cloud-multy-prerequisites: https://github.com/GlueOps/terraform-module-cloud-multy-prerequisites |
 | tls_cert_restore.aws_region | string | `"placeholder_aws_region"` | Should be the same `primary_region` you used in: https://github.com/GlueOps/terraform-module-cloud-multy-prerequisites |
 | tls_cert_restore.aws_secretKey | string | `"placeholder_tls_cert_restore_aws_secret_key"` | Part of `loki_log_exporter` output from terraform-module-cloud-multy-prerequisites: https://github.com/GlueOps/terraform-module-cloud-multy-prerequisites |

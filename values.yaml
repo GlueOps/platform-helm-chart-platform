@@ -116,19 +116,36 @@ grafana:
   # -- Default admin password. CHANGE THIS!!!!
   admin_password: placeholder_grafana_admin_password
 
+# Object storage for the monitoring stack (GlueOps/k8s-monitoring-helm). The three `storage` blocks are the
+# `loki_storage` / `thanos_storage` / `tempo_storage` inputs of terraform-module-cloud-multy-prerequisites, passed
+# through verbatim to the loki (`loki.storage`), kube-prometheus-stack/thanos (`objstoreConfig`) and tempo-distributed
+# (`storage.trace`) charts. main.tf normalises each value with indent(4, yamlencode(yamldecode(...))), so any valid
+# YAML at any indentation is re-based onto the placeholder line below.
 loki:
-  # -- Format: glueops-tenant-placeholder_tenant_key-placeholder_cluster_environment-loki-primary, Credentials found at `loki_credentials` of json output of terraform-module-cloud-multy-prerequisites
-  bucket: glueops-tenant-placeholder_tenant_key-placeholder_cluster_environment-loki-primary
-  # -- Should be the same `primary_region` you used in: https://github.com/GlueOps/terraform-module-cloud-multy-prerequisites
-  aws_region: placeholder_aws_region
-  # -- Part of `loki_s3_iam_credentials` output from terraform-module-cloud-multy-prerequisites: https://github.com/GlueOps/terraform-module-cloud-multy-prerequisites
-  aws_accessKey: placeholder_loki_aws_access_key
-  # -- Part of `loki_s3_iam_credentials` output from terraform-module-cloud-multy-prerequisites: https://github.com/GlueOps/terraform-module-cloud-multy-prerequisites
-  aws_secretKey: placeholder_loki_aws_secret_key
+  # -- https://grafana.com/docs/loki/latest/configure/#storage_config — `bucketNames`, `type: s3`, `s3: {...}`
+  storage:
+    #placeholder_loki_storage: {}
+
+thanos:
+  # -- https://thanos.io/tip/thanos/storage.md/ — `type: s3`, `config: {bucket, endpoint, access_key, secret_key}`
+  storage:
+    #placeholder_thanos_storage: {}
+
+tempo:
+  # -- https://grafana.com/docs/tempo/latest/configuration/#storage — `backend: s3`, `s3: {...}`
+  storage:
+    #placeholder_tempo_storage: {}
+  # -- how long the compactor keeps trace blocks
+  compaction_block_retention: "168h"
+
+# -- CPU and memory per container of the monitoring stack, from the `monitoring_resources` input of main.tf. Names and defaults:
+# `monitoring_resources` in the values of the glueops-monitoring chart (GlueOps/k8s-monitoring-helm).
+monitoring_resources: {} #placeholder_monitoring_resources
 
 prometheus:
-  # -- Volume of storage requested for each Prometheus PVC, in Gi
-  volume_claim_storage_request: "placeholder_prometheus_volume_claim_storage_request"
+  # -- Disk space of each Prometheus on its node (emptyDir, 2 replicas). Retention is short (1d / 10GB); long-term
+  # metrics live in Thanos object storage. Keep it well above 10GB.
+  sizeLimit: "15Gi"
 
 vault:
   # -- Volume of storage requested for each Vault Data PVC, in Gi
@@ -345,6 +362,22 @@ base_registries:
   public_ecr_aws: "ecr.repo.gpkg.io"
   registry_k8s_io: "k8s.repo.gpkg.io"
 
+# Grafana links in the GlueOps panel of the Argo CD UI. The values are ids of data sources (k8s-monitoring-helm) and dashboards
+# (grafana-dashboards-helm). Without a data source id, that link doesn't work for customers.
+argocd_extension_backend:
+  # -- Prometheus data source, for the All metrics and Pods links.
+  grafana_prometheus_ds_uid: "prometheus"
+  # -- Tempo data source, for the Traces link.
+  grafana_tempo_ds_uid: "tempo"
+  # -- Loki data source, for the Logs link.
+  grafana_loki_ds_uid: "loki"
+  # -- APM Overview dashboard, for the Requests link. Blank hides it.
+  grafana_apm_dashboard: "apm-overview"
+  # -- Kubernetes Overview dashboard, for the All apps link. Blank hides it.
+  grafana_k8s_overview_dashboard: "kubernetes-overview"
+  # -- Kubernetes Pod Overview dashboard, for the Pods link. Blank hides it.
+  grafana_k8s_pod_dashboard: "kubernetes-pod-overview"
+
 # glueops-core-inventory-agent (internal-GlueOps/issues#526): read-only CronJob that
 # snapshots cluster/node versions, Helm release metadata in glueops-core and the
 # container images running in the platform namespaces, and ships one gzipped JSON
@@ -385,6 +418,12 @@ inventory_agent:
   start_jitter_seconds: 480
 
 container_images:
+  app_argocd_extension_backend:
+    argocd_extension_backend:
+      image:
+        registry: ghcr.repo.gpkg.io
+        repository: glueops/argocd-extension-backend-api
+        tag: v0.4.0@sha256:fddace6f00fdd23fac621f6d9c67e43b3a544176f77f65d4306777968f7cd9e2
   app_inventory_agent:
     inventory_agent:
       image:
@@ -497,36 +536,19 @@ container_images:
         registry: ghcr.repo.gpkg.io
         repository: dexidp/dex
         tag: v2.46.1@sha256:65b72ca0f4b0bf6d4ada84ec21da8851782563404ac7b8f926923d27ceced9ab
+  # consumed by GlueOps/k8s-monitoring-helm through application-monitoring.yaml (pulled via the gpkg.io mirrors)
   app_kube_prometheus_stack:
     grafana:
       image:
         registry: dockerhub.repo.gpkg.io
         repository: grafana/grafana
-        tag: 10.4.19-security-01@sha256:5584505cb75be8cb14c19d7473a87e2675c68b34b546bc1923ef74300c337111
-  app_loki_alert_group_controller:
-    loki_alert_group_controller:
-      image:
-        registry: ghcr.repo.gpkg.io
-        repository: glueops/metacontroller-operator-loki-rule-group
-        tag: v0.4.6@sha256:61aa2e48fd5c2277551daca68f287e77530a357d280a8199a5db5724b255401c
-  app_loki:
-    loki:
-      image:
-        registry: dockerhub.repo.gpkg.io
-        repository: grafana/loki
-        tag: 2.9.10@sha256:35b02acc67654ddc38273e519b4f26f3967a907b9db5489af300c21f37ee1ae7
+        tag: 13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7
   app_network_exporter:
     network_exporter:
       image:
         registry: dockerhub.repo.gpkg.io
         repository: syepes/network_exporter
         tag: 1.8.0@sha256:00af1691570e84bb0d8839d934e1ca10e9ee018385463609e03a8137e0ea9c56
-  app_promtail:
-    promtail:
-      image:
-        registry: dockerhub.repo.gpkg.io
-        repository: grafana/promtail
-        tag: 2.9.10@sha256:63a2e57a5b1401109f77d36a49a637889d431280ed38f5f885eedcd3949e52cf
   app_pull_request_bot:
     pull_request_bot:
       image:
