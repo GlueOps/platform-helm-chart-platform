@@ -24,7 +24,7 @@ spec:
         maxDuration: 3m0s
       limit: 5
   source:
-    repoURL: https://traefik.github.io/charts
+    repoURL: {{ .Values.base_registries.ghcr_io }}/traefik/helm
     chart: traefik
     targetRevision: 42.3.0
     helm:

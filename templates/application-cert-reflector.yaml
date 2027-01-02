@@ -25,10 +25,8 @@ spec:
         maxDuration: 3m0s
       limit: 10
   source:
-    repoURL: https://emberstack.github.io/helm-charts
+    repoURL: {{ .Values.base_registries.ghcr_io }}/emberstack/helm-charts
     chart: reflector
-    # pick a specific chart version you want to pin.
-    # If you want to track latest, you can set this to something like "10.x.x" only if your ArgoCD/Helm setup supports semver ranges.
     targetRevision: 10.0.71
     helm:
       releaseName: reflector

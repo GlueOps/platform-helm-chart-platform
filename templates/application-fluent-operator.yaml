@@ -30,7 +30,11 @@ spec:
     helm:
       skipCrds: true
       values: |-
+          containerRuntime: containerd   # the default mounts the Docker socket
           operator:
+            initcontainer:   # only runs "echo"; the default is docker:20.10 from Docker Hub
+              repository: {{ .Values.container_images.app_curlimages.curl.image.registry }}/{{ .Values.container_images.app_curlimages.curl.image.repository }}
+              tag: {{ .Values.container_images.app_curlimages.curl.image.tag }}
             tolerations:
               {{- toYaml .Values.glueops_node_and_tolerations.tolerations | nindent 12 }}
             container:

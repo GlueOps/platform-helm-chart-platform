@@ -24,9 +24,9 @@ spec:
         factor: 2
       limit: 10
   source:
-    repoURL: https://helm.gpkg.io/project-template
+    repoURL: {{ .Values.base_registries.ghcr_io }}/glueops/project-template-helm-chart-app
     chart: app
-    targetRevision: 0.17.1
+    targetRevision: 0.19.0
     helm:
       values: |
         appName: '{{ .Release.Name }}'

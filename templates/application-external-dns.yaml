@@ -24,7 +24,7 @@ spec:
         maxDuration: 3m0s
       limit: 5
   source:
-    repoURL: 'https://github.com/kubernetes-sigs/external-dns'
+    repoURL: 'https://repo.gpkg.io/repository/git/github.com/kubernetes-sigs/external-dns'
     path: charts/external-dns
     targetRevision: external-dns-helm-chart-1.23.0
     helm:
