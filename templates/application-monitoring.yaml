@@ -33,7 +33,7 @@ spec:
   source:
     repoURL: {{ .Values.base_registries.ghcr_io }}/glueops/k8s-monitoring-helm
     chart: glueops-monitoring
-    targetRevision: 0.23.0
+    targetRevision: 0.24.0
     helm:
       values: |
         captain_domain: '{{ .Values.captain_domain }}'
@@ -52,8 +52,6 @@ spec:
         container_images:
           app_kube_prometheus_stack:
             {{- toYaml .Values.container_images.app_kube_prometheus_stack | nindent 12 }}
-          app_loki_alert_group_controller:
-            {{- toYaml .Values.container_images.app_loki_alert_group_controller | nindent 12 }}
         grafana:
           {{- toYaml .Values.grafana | nindent 10 }}
         loki:

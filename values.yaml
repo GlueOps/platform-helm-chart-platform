@@ -543,12 +543,6 @@ container_images:
         registry: dockerhub.repo.gpkg.io
         repository: grafana/grafana
         tag: 13.4.0@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2
-  app_loki_alert_group_controller:
-    loki_alert_group_controller:
-      image:
-        registry: ghcr.repo.gpkg.io
-        repository: glueops/metacontroller-operator-loki-rule-group
-        tag: 50357243c2743adda4a4477888a1ea89cd9c0a9c@sha256:edf1ab4162db842452257540c9f5a20b4b79c9aaf78523e019f10f3a9338d038
   app_network_exporter:
     network_exporter:
       image:
