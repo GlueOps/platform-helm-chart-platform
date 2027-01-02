@@ -12,6 +12,25 @@
       "depNameTemplate": "{{{chart}}}",
       "datasourceTemplate": "docker",
       "versioningTemplate": "semver"
+    },
+    {
+      "description": "Git charts through the cache's mirror of github.com. Looked up on GitHub.",
+      "customType": "regex",
+      "managerFilePatterns": ["/^templates/application-descheduler\\.yaml$/"],
+      "matchStrings": [
+        "repoURL: '?https://repo\\.gpkg\\.io/repository/git/github\\.com/(?<depName>[^/\\s']+/[^/\\s']+)'?\\s+path: \\S+\\s+targetRevision: (?<currentValue>\\S+)"
+      ],
+      "datasourceTemplate": "github-releases"
+    },
+    {
+      "description": "The same for external-dns, whose chart tags have a prefix.",
+      "customType": "regex",
+      "managerFilePatterns": ["/^templates/application-external-dns\\.yaml$/"],
+      "matchStrings": [
+        "repoURL: '?https://repo\\.gpkg\\.io/repository/git/github\\.com/(?<depName>[^/\\s']+/[^/\\s']+)'?\\s+path: \\S+\\s+targetRevision: external-dns-helm-chart-(?<currentValue>\\S+)"
+      ],
+      "datasourceTemplate": "github-tags",
+      "extractVersionTemplate": "^external-dns-helm-chart-(?<version>.+)$"
     }
   ],
   "packageRules": [
